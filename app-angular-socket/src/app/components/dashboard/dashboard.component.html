@@ -1,0 +1,141 @@
+<div class="dashboard">
+  <header class="dashboard-header">
+    <h1>📊 Dashboard em Tempo Real</h1>
+    <div class="status-badge" [class.conectado]="conectado()" [class.desconectado]="!conectado()">
+      <span class="status-dot"></span>
+      {{ conectado() ? '✅ Conectado' : '❌ Desconectado' }}
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- Gráfico de Sensores -->
+    <div class="card chart-card">
+      <div class="card-header">
+        <h2>🌡️ Sensores</h2>
+        <button class="btn-refresh" (click)="solicitarDados('sensores')" title="Solicitar dados agora">
+          🔄 Atualizar
+        </button>
+      </div>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="lineChartData"
+          [options]="lineChartOptions"
+          [type]="lineChartType">
+        </canvas>
+      </div>
+      @if (ultimoSensor()) {
+        <div class="sensor-info">
+          <div class="sensor-item">
+            <span class="label">🌡️ Temperatura:</span>
+            <span class="value">{{ ultimoSensor()!.temperatura }}°C</span>
+          </div>
+          <div class="sensor-item">
+            <span class="label">💧 Umidade:</span>
+            <span class="value">{{ ultimoSensor()!.umidade }}%</span>
+          </div>
+          <div class="sensor-item">
+            <span class="label">🔽 Pressão:</span>
+            <span class="value">{{ ultimoSensor()!.pressao }} hPa</span>
+          </div>
+          <div class="sensor-item">
+            <span class="label">💡 Luminosidade:</span>
+            <span class="value">{{ ultimoSensor()!.luminosidade }} lux</span>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Gráfico de Vendas -->
+    <div class="card chart-card">
+      <div class="card-header">
+        <h2>💰 Vendas</h2>
+        <button class="btn-refresh" (click)="solicitarDados('vendas')" title="Solicitar dados agora">
+          🔄 Atualizar
+        </button>
+      </div>
+      <div class="chart-container">
+        <canvas baseChart
+          [data]="barChartData"
+          [options]="barChartOptions"
+          [type]="barChartType">
+        </canvas>
+      </div>
+    </div>
+
+    <!-- Métricas do Sistema -->
+    <div class="card metrics-card">
+      <div class="card-header">
+        <h2>📈 Métricas do Sistema</h2>
+        <button class="btn-refresh" (click)="solicitarDados('metricas')" title="Solicitar dados agora">
+          🔄 Atualizar
+        </button>
+      </div>
+      @if (metricas()) {
+        <div class="metrics-grid">
+          <div class="metric-item">
+            <div class="metric-icon">👥</div>
+            <div class="metric-content">
+              <div class="metric-label">Usuários Ativos</div>
+              <div class="metric-value">{{ metricas()!.usuariosAtivos }}</div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon">🔄</div>
+            <div class="metric-content">
+              <div class="metric-label">Requisições/min</div>
+              <div class="metric-value">{{ metricas()!.requisicoesPorMinuto }}</div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon">⏱️</div>
+            <div class="metric-content">
+              <div class="metric-label">Tempo de Resposta</div>
+              <div class="metric-value">{{ metricas()!.tempoResposta }}ms</div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon">❌</div>
+            <div class="metric-content">
+              <div class="metric-label">Taxa de Erro</div>
+              <div class="metric-value">{{ metricas()!.taxaErro }}%</div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon">🖥️</div>
+            <div class="metric-content">
+              <div class="metric-label">CPU</div>
+              <div class="metric-value">{{ metricas()!.cpuUsage }}%</div>
+            </div>
+            <div class="metric-bar">
+              <div class="metric-bar-fill" [style.width.%]="metricas()!.cpuUsage"></div>
+            </div>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-icon">💾</div>
+            <div class="metric-content">
+              <div class="metric-label">Memória</div>
+              <div class="metric-value">{{ metricas()!.memoryUsage }}%</div>
+            </div>
+            <div class="metric-bar">
+              <div class="metric-bar-fill" [style.width.%]="metricas()!.memoryUsage"></div>
+            </div>
+          </div>
+        </div>
+      } @else {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Aguardando dados...</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <footer class="dashboard-footer">
+    <p>🔌 Conectado via Socket.IO • 🔄 Atualização automática em tempo real</p>
+  </footer>
+</div>
