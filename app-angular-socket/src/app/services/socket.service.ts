@@ -1,3 +1,17 @@
+/**
+ * Socket Service - Gerenciamento de Conexão WebSocket
+ * 
+ * @author Samuel Lisboa
+ * @company MiStarts - Soluções Tecnológicas
+ * @website https://mistarts.com.br
+ * @email samuellisboa97@gmail.com
+ * @phone +55 75 99846 0383
+ * 
+ * @description
+ * Serviço responsável por gerenciar a conexão Socket.IO com o backend
+ * e prover métodos para comunicação bidirecional em tempo real
+ */
+
 import { Injectable } from '@angular/core';
 import { io, Socket } from 'socket.io-client';
 import { Observable } from 'rxjs';

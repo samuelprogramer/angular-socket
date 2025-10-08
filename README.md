@@ -278,9 +278,27 @@ ps aux | grep -E "(node server.js|ng serve)"
 
 ISC
 
-## 👨‍💻 Autor
+---
 
-Desenvolvido com ❤️ usando Angular e Socket.IO
+## 👨‍💻 Autor & Créditos
+
+<div align="center">
+
+### **Samuel Lisboa**
+
+**MiStarts - Soluções Tecnológicas**
+
+🌐 [mistarts.com.br](https://mistarts.com.br)
+
+📧 [samuellisboa97@gmail.com](mailto:samuellisboa97@gmail.com)
+
+📱 [+55 75 99846 0383](tel:+5575998460383)
+
+---
+
+*Desenvolvido com ❤️ usando Angular e Socket.IO*
+
+</div>
 
 ---
 

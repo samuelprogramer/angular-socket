@@ -1,3 +1,20 @@
+/**
+ * Backend Socket.IO - Servidor de Dados em Tempo Real
+ * 
+ * @author Samuel Lisboa
+ * @company MiStarts - Soluções Tecnológicas
+ * @website https://mistarts.com.br
+ * @email samuellisboa97@gmail.com
+ * @phone +55 75 99846 0383
+ * 
+ * @description
+ * Servidor Express com Socket.IO que emite dados simulados de sensores,
+ * vendas e métricas em tempo real para aplicações cliente
+ * 
+ * @version 1.0.0
+ * @license ISC
+ */
+
 const express = require('express');
 const http = require('http');
 const socketIo = require('socket.io');

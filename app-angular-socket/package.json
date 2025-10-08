@@ -1,6 +1,13 @@
 {
   "name": "app-angular-socket",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Dashboard em Tempo Real com Angular e Socket.IO",
+  "author": {
+    "name": "Samuel Lisboa",
+    "email": "samuellisboa97@gmail.com",
+    "url": "https://mistarts.com.br"
+  },
+  "company": "MiStarts - Soluções Tecnológicas",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

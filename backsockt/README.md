@@ -152,3 +152,16 @@ const io = socketIo(server, {
 - Os dados são gerados aleatoriamente para simulação
 - Cada cliente conectado recebe seus próprios intervalos de atualização
 - Os intervalos são limpos automaticamente ao desconectar
+
+---
+
+## 👨‍💻 Autor & Créditos
+
+**Samuel Lisboa**  
+**MiStarts - Soluções Tecnológicas**
+
+- 🌐 Website: [mistarts.com.br](https://mistarts.com.br)
+- 📧 Email: [samuellisboa97@gmail.com](mailto:samuellisboa97@gmail.com)
+- 📱 Telefone: [+55 75 99846 0383](tel:+5575998460383)
+
+*Desenvolvido com ❤️ usando Express e Socket.IO*

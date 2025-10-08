@@ -8,7 +8,12 @@
     "dev": "nodemon server.js"
   },
   "keywords": ["socket.io", "express", "real-time"],
-  "author": "",
+  "author": {
+    "name": "Samuel Lisboa",
+    "email": "samuellisboa97@gmail.com",
+    "url": "https://mistarts.com.br"
+  },
+  "company": "MiStarts - Soluções Tecnológicas",
   "license": "ISC",
   "dependencies": {
     "express": "^4.18.2",

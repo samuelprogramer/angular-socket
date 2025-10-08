@@ -1,3 +1,17 @@
+/**
+ * Dashboard Component - Sistema de Visualização de Dados em Tempo Real
+ * 
+ * @author Samuel Lisboa
+ * @company MiStarts - Soluções Tecnológicas
+ * @website https://mistarts.com.br
+ * @email samuellisboa97@gmail.com
+ * @phone +55 75 99846 0383
+ * 
+ * @description
+ * Componente de dashboard que exibe dados em tempo real através de Socket.IO
+ * com gráficos interativos usando ng2-charts (Chart.js)
+ */
+
 import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BaseChartDirective } from 'ng2-charts';
