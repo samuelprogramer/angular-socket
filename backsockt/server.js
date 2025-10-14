@@ -26,7 +26,7 @@ const server = http.createServer(app);
 // Configuração CORS para permitir conexão do Angular
 const io = socketIo(server, {
   cors: {
-    origin: "http://localhost:4200", // URL padrão do Angular
+    origin: ["http://localhost:4200", "http://localhost"], // URL padrão do Angular e Nginx
     methods: ["GET", "POST"],
     credentials: true
   }

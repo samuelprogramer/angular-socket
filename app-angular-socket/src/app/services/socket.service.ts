@@ -21,10 +21,12 @@ import { Observable } from 'rxjs';
 })
 export class SocketService {
   private socket: Socket;
-  private readonly SERVER_URL = 'http://localhost:3000';
+  private readonly SERVER_URL = 'http://localhost';
 
   constructor() {
-    this.socket = io(this.SERVER_URL);
+    this.socket = io(this.SERVER_URL, {
+      path: '/socket.io'
+    });
   }
 
   // Conectar ao servidor

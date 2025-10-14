@@ -1,0 +1,52 @@
+services:
+  app-angular-socket:
+    build:
+      context: ../
+      dockerfile: docker/app-angular-socket/Dockerfile
+    container_name: app_angular_socket
+    restart: always
+    networks:
+      - angular-socket-network
+
+  backsockt1:
+    build:
+      context: ../
+      dockerfile: docker/backsockt/Dockerfile
+    container_name: backsockt_1
+    restart: always
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    networks:
+      - angular-socket-network
+
+  backsockt2:
+    build:
+      context: ../
+      dockerfile: docker/backsockt/Dockerfile
+    container_name: backsockt_2
+    restart: always
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+    networks:
+      - angular-socket-network
+
+  nginx:
+    build:
+      context: ./nginx
+    container_name: nginx_load_balancer
+    ports:
+      - "80:80"
+    depends_on:
+      - app-angular-socket
+      - backsockt1
+      - backsockt2
+    restart: always
+    networks:
+      - angular-socket-network
+
+networks:
+  angular-socket-network:
+    driver: bridge
+
