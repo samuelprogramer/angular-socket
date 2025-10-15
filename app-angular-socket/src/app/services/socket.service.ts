@@ -21,7 +21,7 @@ import { Observable } from 'rxjs';
 })
 export class SocketService {
   private socket: Socket;
-  private readonly SERVER_URL = 'http://localhost';
+  private readonly SERVER_URL = 'http://localhost:80';
 
   constructor() {
     this.socket = io(this.SERVER_URL, {

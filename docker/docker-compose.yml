@@ -15,7 +15,7 @@ services:
     container_name: backsockt_1
     restart: always
     environment:
-      - PORT=3000
+      - PORT=3001
       - NODE_ENV=production
     networks:
       - angular-socket-network
@@ -27,7 +27,7 @@ services:
     container_name: backsockt_2
     restart: always
     environment:
-      - PORT=3000
+      - PORT=3002
       - NODE_ENV=production
     networks:
       - angular-socket-network
