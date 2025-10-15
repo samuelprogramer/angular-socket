@@ -104,7 +104,8 @@ function gerarHistoricoInicial(tipo, quantidade = 10) {
 
 // Conexão Socket.IO
 io.on('connection', (socket) => {
-  console.log(`✅ Novo cliente conectado: ${socket.id}`);
+  const backendId = process.env.BACKEND_ID || 'unknown';
+  console.log(`✅ [${backendId}] Novo cliente conectado: ${socket.id}`);
   
   // Enviar histórico inicial ao cliente
   socket.emit('historico-sensores', gerarHistoricoInicial('sensores', 20));
@@ -133,7 +134,8 @@ io.on('connection', (socket) => {
   
   // Limpar intervalos quando o cliente desconectar
   socket.on('disconnect', () => {
-    console.log(`❌ Cliente desconectado: ${socket.id}`);
+    const backendId = process.env.BACKEND_ID || 'unknown';
+    console.log(`❌ [${backendId}] Cliente desconectado: ${socket.id}`);
     clearInterval(intervalSensores);
     clearInterval(intervalVendas);
     clearInterval(intervalMetricas);
@@ -141,7 +143,8 @@ io.on('connection', (socket) => {
   
   // Eventos personalizados do cliente
   socket.on('solicitar-dados', (tipo) => {
-    console.log(`📊 Cliente ${socket.id} solicitou dados: ${tipo}`);
+    const backendId = process.env.BACKEND_ID || 'unknown';
+    console.log(`📊 [${backendId}] Cliente ${socket.id} solicitou dados: ${tipo}`);
     
     switch(tipo) {
       case 'sensores':
