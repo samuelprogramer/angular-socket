@@ -48,14 +48,17 @@ services:
     restart: always
     networks:
       - angular-socket-network
-    volumes:
-      - ./load-balancer-rotator.sh:/usr/local/bin/load-balancer-rotator.sh:rw
-    command: >
-      sh -c "
-        chmod +x /usr/local/bin/load-balancer-rotator.sh &&
-        nginx -g 'daemon off;' &
-        /usr/local/bin/load-balancer-rotator.sh
-      "
+    #volumes:
+    #  - ./load-balancer-rotator.sh:/usr/local/bin/load-balancer-rotator.sh:rw
+    #command: >
+    #  sh -c "
+    #    chmod +x /usr/local/bin/load-balancer-rotator.sh &&
+    #     nginx -g 'daemon off;' &
+    #     /usr/local/bin/load-balancer-rotator.sh
+    #  "
+      
+    # Load balancer real de produção - sem rotação artificial
+    # Usa configuração com ip_hash para sticky sessions
 
   monitor:
     image: alpine:latest
