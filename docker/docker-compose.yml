@@ -9,6 +9,30 @@ services:
     networks:
       - angular-socket-network
 
+  # Redis - Broker de mensagens para Socket.IO
+  redis:
+    image: redis:7-alpine
+    container_name: redis_adapter
+    restart: always
+    networks:
+      - angular-socket-network
+    # Segurança: Redis não exposto externamente (sem ports)
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --save 60 1
+      --loglevel warning
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
   backsockt1:
     build:
       context: ../
@@ -19,8 +43,21 @@ services:
       - PORT=3001
       - NODE_ENV=production
       - BACKEND_ID=backend1
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_RETRY_STRATEGY=exponential
+      - REDIS_MAX_RETRIES=10
+      - REDIS_CONNECT_TIMEOUT=10000
+    depends_on:
+      redis:
+        condition: service_healthy
     networks:
       - angular-socket-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   backsockt2:
     build:
@@ -32,8 +69,21 @@ services:
       - PORT=3002
       - NODE_ENV=production
       - BACKEND_ID=backend2
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_RETRY_STRATEGY=exponential
+      - REDIS_MAX_RETRIES=10
+      - REDIS_CONNECT_TIMEOUT=10000
+    depends_on:
+      redis:
+        condition: service_healthy
     networks:
       - angular-socket-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3002/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
 
   nginx:
     build:
@@ -65,7 +115,7 @@ services:
     container_name: route_monitor
     command: >
       sh -c "
-        apk add --no-cache bash curl &&
+        apk add --no-cache bash curl redis &&
         chmod +x /monitor-routes.sh &&
         /monitor-routes.sh
       "
@@ -75,6 +125,7 @@ services:
       - nginx
       - backsockt1
       - backsockt2
+      - redis
     networks:
       - angular-socket-network
     restart: always
@@ -82,3 +133,7 @@ services:
 networks:
   angular-socket-network:
     driver: bridge
+
+volumes:
+  redis_data:
+    driver: local

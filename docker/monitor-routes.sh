@@ -36,6 +36,22 @@ test_socketio() {
     fi
 }
 
+# Função para testar Redis
+test_redis() {
+    echo "💾 Redis Adapter:"
+    if redis-cli -h redis ping > /dev/null 2>&1; then
+        echo "✅ Redis - ONLINE"
+        local keys=$(redis-cli -h redis DBSIZE 2>/dev/null | grep -oP '\d+' || echo "0")
+        echo "   📊 Keys no DB: $keys"
+        local memory=$(redis-cli -h redis INFO memory 2>/dev/null | grep "used_memory_human" | cut -d: -f2 | tr -d '\r' || echo "N/A")
+        echo "   💾 Memória usada: $memory"
+        return 0
+    else
+        echo "❌ Redis - OFFLINE"
+        return 1
+    fi
+}
+
 # Loop de monitoramento
 while true; do
     echo "🔍 $(date) - Verificando status dos backends..."
@@ -62,6 +78,11 @@ while true; do
     else
         echo "❌ Nginx - OFFLINE"
     fi
+    
+    echo ""
+    
+    # Testar Redis
+    test_redis
     
     echo ""
     echo "⏳ Aguardando 30 segundos para próxima verificação..."
