@@ -1,0 +1,28 @@
+{
+  "name": "angular-socket-project",
+  "version": "1.1.0",
+  "description": "Sistema de Load Balancer com Socket.IO, Redis e Angular",
+  "scripts": {
+    "test:loadbalancer": "node test-load-balancer.js",
+    "test:lb": "node test-load-balancer.js"
+  },
+  "keywords": [
+    "socket.io",
+    "angular",
+    "redis",
+    "load-balancer",
+    "docker",
+    "nginx"
+  ],
+  "author": {
+    "name": "Samuel Lisboa",
+    "email": "samuellisboa97@gmail.com",
+    "url": "https://mistarts.com.br"
+  },
+  "company": "MiStarts - Soluções Tecnológicas",
+  "license": "ISC",
+  "devDependencies": {
+    "socket.io-client": "^4.6.1"
+  }
+}
+
