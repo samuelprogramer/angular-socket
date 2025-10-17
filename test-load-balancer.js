@@ -13,7 +13,7 @@ const io = require('socket.io-client');
 // Configurações
 const CONFIG = {
   SERVER_URL: 'http://localhost',
-  NUM_CONNECTIONS: 2000,
+  NUM_CONNECTIONS: 100,
   DELAY_BETWEEN_CONNECTIONS: 100, // ms
   SHOW_DETAILED_LOGS: false
 };

@@ -4,7 +4,8 @@
   "description": "Sistema de Load Balancer com Socket.IO, Redis e Angular",
   "scripts": {
     "test:loadbalancer": "node test-load-balancer.js",
-    "test:lb": "node test-load-balancer.js"
+    "test:lb": "node test-load-balancer.js",
+    "test:real": "node test-load-balance-real.js"
   },
   "keywords": [
     "socket.io",
